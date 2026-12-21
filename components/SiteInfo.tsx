@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { getBrowserClient } from "@/lib/supabase/browser";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
-const FIELDS = { about: "Kuhusu sisi", mission: "Dhamira", values: "Maadili", phone: "Simu", email: "Email", address: "Anwani" };
+const FIELDS = { about: "Kuhusu sisi", mission: "Dhamira", values: "Maadili", phone: "Simu", email: "Email", address: "Anwani", social: "Mitandao ya kijamii" };
 type Info = Partial<Record<keyof typeof FIELDS, string>>;
 
 export default function SiteInfo({ keys, edit = false }: { keys?: (keyof Info)[]; edit?: boolean }) {

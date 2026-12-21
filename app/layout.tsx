@@ -30,7 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <AudioPlayerProvider>
               <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-emerald focus:px-3 focus:py-2 focus:text-obsidian-950">Skip to content</a>
               <Navbar />
-              <MainShell>{children}</MainShell>
+              <MainShell><div className="preloader" aria-hidden><img src="/images/logo.png" alt="" width={120} className="spin3d" /></div>{children}</MainShell>
               <Footer />
               <PersistentAudioPlayer />
             </AudioPlayerProvider>

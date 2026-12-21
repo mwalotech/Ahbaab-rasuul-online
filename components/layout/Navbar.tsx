@@ -60,18 +60,18 @@ export default function Navbar() {
 
   const solid = scrolled || pathname !== "/";
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-40 transition-colors duration-300", solid ? "border-b border-white/10 bg-obsidian-950/85 backdrop-blur-md" : "bg-gradient-to-b from-black/60 to-transparent")}>
+    <header className={cn("fixed inset-x-0 top-0 z-40 transition-colors duration-300", solid ? "border-b border-emerald/30 bg-obsidian-950/70 shadow-glow backdrop-blur-xl" : "bg-white/5 backdrop-blur-sm")}>
       <div className="container-wide flex h-20 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5" aria-label={t.brand}>
           <Logo size={56} />
-          <span className="hidden whitespace-nowrap font-display text-lg leading-tight sm:block xl:hidden">{t.brand}</span>
+          <span className="hidden whitespace-nowrap font-display text-lg leading-tight sm:block xl:hidden 2xl:block">{t.brand}</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
-          {NAV_ITEMS.map((i) => {
+          {NAV_ITEMS.filter((i) => !["/about", "/archive", "/help-feedback"].includes(i.href)).map((i) => {
             const active = pathname === i.href;
             return (
               <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined}
-                className={cn("whitespace-nowrap rounded-md px-2 py-1.5 text-sm transition-colors hover:text-gold-light", active ? "text-gold" : "text-white/80")}>
+                className={cn("relative whitespace-nowrap rounded-md px-2 py-1.5 text-sm transition-all after:absolute after:inset-x-2 after:bottom-0 after:h-0.5 after:scale-x-0 after:bg-emerald after:transition-transform hover:text-emerald-glow hover:after:scale-x-100", active ? "text-emerald [text-shadow:0_0_12px_#02b905] after:scale-x-100" : "text-white/80")}>
                 {t.nav[i.key]}
               </Link>
             );

@@ -1,47 +1,29 @@
 "use client";
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { useContent } from "@/contexts/ContentContext";
-import { useLanguage } from "@/hooks/useLanguage";
-import { catLabel } from "@/lib/utils";
 import type { UpdateItem } from "@/types";
-import Card from "@/components/ui/Card";
 import Modal from "@/components/ui/Modal";
-import EmptyState from "@/components/ui/EmptyState";
 
 export default function UpdatesPage() {
-  const { t } = useLanguage();
   const { state } = useContent();
   const [sel, setSel] = useState<UpdateItem | null>(null);
-  const sorted = [...state.updates].sort((a, b) => b.date.localeCompare(a.date));
-  const featured = sorted.find((u) => u.featured);
-  const rest = sorted.filter((u) => u.id !== featured?.id);
+  const [f, setF] = useState("");
+  const items = state.updates.filter((u) => u.category.toLowerCase().includes(f)).sort((a, b) => b.date.localeCompare(a.date));
   return (
     <div>
-      <h1 className="page-title">{t.updates.title}</h1>
-      {sorted.length === 0 ? <EmptyState message={t.updates.empty} /> : (
-        <>
-          {featured && (
-            <button onClick={() => setSel(featured)} className="glass my-6 block w-full rounded-2xl p-6 text-start hover:border-emerald/50">
-              <p className="text-sm text-emerald-glow">{t.updates.featured}</p>
-              <h2 className="font-display text-2xl">{featured.title}</h2>
-              <p className="mt-1 text-xs text-ink-faint">{featured.date}, {catLabel(t.categories, featured.category)}</p>
-              <p className="mt-2 text-sm text-ink-dim">{featured.excerpt}</p>
-            </button>
-          )}
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {rest.map((u) => (
-              <li key={u.id}><button onClick={() => setSel(u)} className="block h-full w-full text-start"><Card className="h-full hover:border-emerald/50">
-                <p className="text-xs text-ink-faint">{u.date}, {catLabel(t.categories, u.category)}</p>
-                <h3 className="mt-1 font-display text-lg">{u.title}</h3>
-                <p className="mt-1 text-sm text-ink-dim">{u.excerpt}</p>
-              </Card></button></li>
-            ))}
-          </ul>
-        </>
-      )}
-      <Modal open={!!sel} onClose={() => setSel(null)} title={sel?.title ?? t.updates.details}>
-        {sel && <><p className="text-xs text-ink-faint">{sel.date}</p><p className="mt-2 text-ink-dim">{sel.body}</p>{sel.isSample && <p className="mt-3 text-xs text-amber-300/90">{t.common.sample}</p>}</>}
-      </Modal>
+      <h1 className="page-title mb-4">News & Events</h1>
+      <div className="mb-5 flex gap-2">{[["", "All"], ["news", "News"], ["event", "Events"]].map(([k, v]) => <button key={v} aria-pressed={f === k} onClick={() => setF(k)} className={`rounded-full border border-emerald/40 px-4 py-1.5 text-sm ${f === k ? "bg-emerald text-obsidian-950" : ""}`}>{v}</button>)}</div>
+      {!items.length && <p className="text-ink-dim">Hakuna habari bado.</p>}
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((u) => (
+          <motion.button key={u.id} onClick={() => setSel(u)} initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -8 }} className="glass group overflow-hidden rounded-2xl border border-white/10 bg-white/5 text-start">
+            {u.image && <span className="block overflow-hidden"><img src={u.image} alt="" className="aspect-video w-full object-cover duration-500 group-hover:scale-110" /></span>}
+            <span className="block p-4"><span className="text-xs text-emerald-glow">{u.date} · {u.category}</span><span className="block font-display text-lg">{u.title}</span><span className="block text-sm text-ink-dim">{u.excerpt}</span></span>
+          </motion.button>
+        ))}
+      </div>
+      <Modal open={!!sel} onClose={() => setSel(null)} title={sel?.title ?? ""}><p className="whitespace-pre-line text-ink-dim">{sel?.body}</p></Modal>
     </div>
   );
 }

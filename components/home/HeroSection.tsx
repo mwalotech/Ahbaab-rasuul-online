@@ -59,8 +59,11 @@ export default function HeroSection() {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40" aria-hidden />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/10 to-black/30" aria-hidden />
 
+      <div className="globe pointer-events-none absolute -right-24 top-24 h-72 w-72 opacity-60 sm:h-[30rem] sm:w-[30rem]" aria-hidden />
+
       <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
+          <motion.div {...enter(0.1)} className="mb-4"><span className="spin3d"><img src="/images/logo.png" alt="" width={120} /></span></motion.div>
           <motion.h1 {...enter(0.2, 30)} className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-white drop-shadow-lg sm:text-6xl lg:text-7xl">
             {t.home.titleLead}
             <span className="mt-1 block italic text-gold">{t.home.titleAccent}</span>

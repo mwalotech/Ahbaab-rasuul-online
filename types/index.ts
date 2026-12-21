@@ -13,16 +13,16 @@ export interface ArchiveItem extends Sourced {
   id: string; title: string; category: string; type: "video" | "audio" | "document";
   date: string; description: string;
 }
-export type LibrarySection = "quran" | "burda" | "dua";
+export type LibrarySection = "quran" | "burda" | "dua" | "seerah" | "fiqh" | "other";
 export interface LibraryResource extends Sourced {
   id: string; section: LibrarySection; title: string; author: string | null;
-  description: string; format: "PDF" | "Text"; pdfUrl: string | null; body?: string;
+  description: string; format: "PDF" | "Text"; cover?: string; pages?: number; pdfUrl: string | null; body?: string;
 }
 export interface AudioTrack extends Sourced {
   id: string; series: string; title: string; durationSec: number; src: string | null;
 }
 export interface UpdateItem extends Sourced {
-  id: string; title: string; category: string; date: string; excerpt: string; body: string; featured?: boolean;
+  id: string; title: string; category: string; date: string; image?: string; excerpt: string; body: string; featured?: boolean;
 }
 export interface FaqItem { id: string; category: string; question: string; answer: string }
 export interface LiveComment { id: string; author: string; text: string }
