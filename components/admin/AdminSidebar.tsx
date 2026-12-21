@@ -2,9 +2,9 @@
 import { useLanguage } from "@/hooks/useLanguage";
 import type { ContentKind } from "@/types";
 
-export type AdminSection = "overview" | ContentKind | "live" | "users" | "messages" | "logs";
-const SECTIONS: AdminSection[] = ["overview", "videos", "library", "audioTracks", "archive", "updates", "faqs", "live", "users", "messages", "logs"];
-const EXTRA: Record<string, string> = { live: "Live", users: "Watumiaji", messages: "Ujumbe", logs: "Logs" };
+export type AdminSection = "overview" | ContentKind | "live" | "users" | "messages" | "logs" | "settings";
+const SECTIONS: AdminSection[] = ["overview", "videos", "library", "audioTracks", "archive", "updates", "faqs", "live", "users", "messages", "logs", "settings"];
+const EXTRA: Record<string, string> = { live: "Live", users: "Watumiaji", messages: "Ujumbe", logs: "Logs", settings: "Taarifa za site" };
 
 export default function AdminSidebar({ active, onSelect }: { active: AdminSection; onSelect: (s: AdminSection) => void }) {
   const { t } = useLanguage();

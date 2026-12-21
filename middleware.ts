@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { SESSION_COOKIE, verifySession } from "@/lib/auth/session";
 import { isSupabaseConfigured, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
 // Server-side gate for /admin. Data writes are additionally protected by database RLS policies.
@@ -12,10 +11,7 @@ export async function middleware(req: NextRequest) {
     return NextResponse.redirect(url);
   };
 
-  if (!isSupabaseConfigured) {
-    const s = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
-    return s && s.role === "admin" ? NextResponse.next() : deny();
-  }
+  if (!isSupabaseConfigured) return deny();
 
   let res = NextResponse.next({ request: req });
   const supabase = createServerClient(SUPABASE_URL, SUPABASE_ANON_KEY, {

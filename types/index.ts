@@ -16,7 +16,7 @@ export interface ArchiveItem extends Sourced {
 export type LibrarySection = "quran" | "burda" | "dua";
 export interface LibraryResource extends Sourced {
   id: string; section: LibrarySection; title: string; author: string | null;
-  description: string; format: "PDF" | "Text"; pdfUrl: string | null;
+  description: string; format: "PDF" | "Text"; pdfUrl: string | null; body?: string;
 }
 export interface AudioTrack extends Sourced {
   id: string; series: string; title: string; durationSec: number; src: string | null;

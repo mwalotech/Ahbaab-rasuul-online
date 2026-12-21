@@ -48,7 +48,6 @@ export default function FeatureCards() {
                 <p className="text-xs text-obsidian-700/60">{u.date}, {catLabel(t.categories, u.category)}</p>
                 <h3 className="mt-1 font-display text-lg font-semibold">{u.title}</h3>
                 <p className="mt-1 text-sm text-obsidian-700/80">{u.excerpt}</p>
-                {u.isSample && <p className="mt-2 text-[11px] text-gold-deep">{t.common.sample}</p>}
               </li>
             ))}
           </ul>

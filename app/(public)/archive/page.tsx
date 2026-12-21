@@ -38,7 +38,6 @@ export default function ArchivePage() {
               <p className="text-xs text-ink-faint">{a.date}</p>
               <h2 className="mt-1 font-display text-lg">{a.title}</h2>
               <p className="mt-1 text-sm text-ink-dim">{catLabel(t.categories, a.category)}, {t.archive[a.type]}</p>
-              {a.isSample && <p className="mt-2 text-[11px] text-amber-300/90">{t.common.sample}</p>}
             </Card></li>
           ))}
         </ul>

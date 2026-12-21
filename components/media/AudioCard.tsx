@@ -19,7 +19,7 @@ export default function AudioCard({ track, queue }: { track: AudioTrack; queue: 
       </button>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm">{track.title}</p>
-        <p className="text-xs text-ink-dim">{formatTime(track.durationSec)}{track.src === null && `, ${t.common.sample}`}</p>
+        <p className="text-xs text-ink-dim">{formatTime(track.durationSec)}</p>
       </div>
       <FavButton id={track.id} title={track.title} href="/audios" />
     </li>

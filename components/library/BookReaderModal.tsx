@@ -21,7 +21,7 @@ export default function BookReaderModal({ resource, onClose }: { resource: Libra
       {resource && <div className="mb-2 flex items-center gap-3"><FavButton key={resource.id} id={resource.id} title={resource.title} href="/library" />{resource.format === "PDF" && <PageMark key={`p${resource.id}`} id={resource.id} />}</div>}
       {resource && (resource.format === "PDF"
         ? <PdfViewer url={resource.pdfUrl && resource.pdfUrl + pageHash(resource.id)} />
-        : <p lang="ar" dir="auto" className="rounded-xl border border-white/10 p-6 font-arabic text-ink-dim">{t.library.textPlaceholder}</p>)}
+        : <p lang="ar" dir="auto" className="max-h-[60vh] overflow-y-auto whitespace-pre-line rounded-xl border border-white/10 p-6 font-arabic text-ink-dim">{resource.body}</p>)}
     </Modal>
   );
 }

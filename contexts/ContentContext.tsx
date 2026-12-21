@@ -1,12 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { ContentKind, ContentState } from "@/types";
-import { videos } from "@/data/videos";
-import { archive } from "@/data/archive";
-import { library } from "@/data/library";
-import { audioTracks } from "@/data/audios";
-import { updates } from "@/data/updates";
-import { faqs } from "@/data/faqs";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { getBrowserClient } from "@/lib/supabase/browser";
 import { uid } from "@/lib/utils";
@@ -28,13 +22,12 @@ interface ContentValue {
 const ContentContext = createContext<ContentValue | null>(null);
 
 const EMPTY: ContentState = { videos: [], archive: [], library: [], audioTracks: [], updates: [], faqs: [] };
-const SAMPLE: ContentState = { videos, archive, library, audioTracks, updates, faqs };
 
 // Demo mode: in-memory sample data. Live mode (Supabase configured): rows in public.content_items.
 // In live mode the database is the authority: RLS only lets admins write.
 export function ContentProvider({ children }: { children: ReactNode }) {
   const live = isSupabaseConfigured;
-  const [state, setState] = useState<ContentState>(live ? EMPTY : SAMPLE);
+  const [state, setState] = useState<ContentState>(EMPTY);
   const [loading, setLoading] = useState(live);
   const [loadFailed, setLoadFailed] = useState(false);
 
@@ -58,6 +51,18 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, [kind]: rows(s[kind] as unknown as Row[]) }) as ContentState);
   }, []);
 
+  // Futa mafaili ya Storage ambayo content hii ilikuwa inatumia peke yake.
+  const cleanup = useCallback(async (old: Data | undefined, keep: Data = {}) => {
+    const mark = "/storage/v1/object/public/media/";
+    const kept = Object.values(keep);
+    const others = Object.values(state).flat() as unknown as Row[];
+    const paths = Object.values(old ?? {}).filter((v): v is string => typeof v === "string" && v.includes(mark) && !kept.includes(v))
+      .filter((v) => others.filter((r) => Object.values(r).includes(v)).length < 2)
+      .map((v) => decodeURIComponent(v.split(mark)[1]));
+    if (paths.length) await getBrowserClient().storage.from("media").remove(paths);
+  }, [state]);
+  const find = useCallback((kind: ContentKind, id: string) => (state[kind] as unknown as Row[]).find((r) => r.id === id), [state]);
+
   const create = useCallback(async (kind: ContentKind, data: Data) => {
     if (!live) { put(kind, (r) => [...r, { ...data, id: uid(kind), isSample: false }]); return null; }
     const { data: row, error } = await getBrowserClient().from("content_items").insert({ kind, data }).select("id").single();
@@ -70,19 +75,21 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     if (live) {
       const { error } = await getBrowserClient().from("content_items").update({ data, updated_at: new Date().toISOString() }).eq("id", id);
       if (error) return "saveError";
+      await cleanup(find(kind, id), data);
     }
     put(kind, (r) => r.map((x) => (x.id === id ? { ...x, ...data, id } : x)));
     return null;
-  }, [live, put]);
+  }, [live, put, cleanup, find]);
 
   const remove = useCallback(async (kind: ContentKind, id: string) => {
     if (live) {
       const { error } = await getBrowserClient().from("content_items").delete().eq("id", id);
       if (error) return "saveError";
+      await cleanup(find(kind, id));
     }
     put(kind, (r) => r.filter((x) => x.id !== id));
     return null;
-  }, [live, put]);
+  }, [live, put, cleanup, find]);
 
   const value = useMemo(() => ({ state, mode: live ? "live" as const : "demo" as const, loading, loadFailed, create, update, remove }), [state, live, loading, loadFailed, create, update, remove]);
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;

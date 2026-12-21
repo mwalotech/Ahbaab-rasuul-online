@@ -1,4 +1,5 @@
 "use client";
+import SiteInfo from "@/components/SiteInfo";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,7 +28,6 @@ export default function ContactPage() {
     <div className="grid gap-8 md:grid-cols-[1fr_18rem]">
       <div>
         <h1 className="page-title">{t.contact.title}</h1>
-        {!isSupabaseConfigured && <p className="mb-6 text-xs text-amber-300/90">{t.contact.demoNote}</p>}
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
           <Input label={t.contact.name} autoComplete="name" error={tr(errors.name?.message)} {...register("name")} />
           <Input label={t.contact.email} type="email" autoComplete="email" error={tr(errors.email?.message)} {...register("email")} />
@@ -42,7 +42,7 @@ export default function ContactPage() {
       </div>
       <Card className="h-fit">
         <h2 className="font-display text-lg">{t.contact.info}</h2>
-        <p className="mt-2 text-sm text-ink-dim">{t.contact.infoPlaceholder}</p>
+        <div className="mt-2"><SiteInfo keys={["phone", "email", "address"]} /></div>
       </Card>
     </div>
   );

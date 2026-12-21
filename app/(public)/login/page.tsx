@@ -35,7 +35,6 @@ function LoginForm() {
   return (
     <Card className="mx-auto max-w-md">
       <h1 className="page-title">{t.login.title}</h1>
-      {!isSupabaseConfigured && <p className="mb-5 text-xs text-amber-300/90">{t.login.demoNote}</p>}
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
         <Input label={t.login.identifier} autoComplete="username" error={tr(errors.identifier?.message)} {...register("identifier")} />
         <div className="relative">
@@ -50,7 +49,6 @@ function LoginForm() {
           {state === "success" && <p className="text-emerald-glow">{t.login.success}</p>}
         </div>
         <Button type="submit" className="w-full" disabled={state === "loading" || state === "success"}>{state === "loading" ? t.login.loading : t.login.submit}</Button>
-        {!isSupabaseConfigured && <p className="text-xs text-ink-faint">{t.login.demoHint}</p>}
       </form>
     </Card>
   );
