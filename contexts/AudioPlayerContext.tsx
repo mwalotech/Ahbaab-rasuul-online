@@ -79,8 +79,12 @@ export function AudioPlayerProvider({ children }: { children: ReactNode }) {
         onPlaying={() => setStatus("playing")}
         onPause={() => setStatus((s) => (s === "playing" ? "paused" : s))}
         onWaiting={() => setStatus("loading")}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => Number.isFinite(e.currentTarget.duration) && setDuration(e.currentTarget.duration)}
+        onTimeUpdate={(e) => { const s = e.currentTarget.currentTime; setTime(s); if (current && s > 0) try { localStorage.setItem(`pos:${current.id}`, String(s)); } catch {} }}
+        onLoadedMetadata={(e) => {
+          const el = e.currentTarget;
+          if (Number.isFinite(el.duration)) setDuration(el.duration);
+          try { const s = Number(localStorage.getItem(`pos:${current?.id}`)); if (s && s < el.duration - 5) el.currentTime = s; } catch {}
+        }}
         onError={() => current && current.src && setStatus("error")}
         onEnded={() => {
           const i = current ? queue.findIndex((t) => t.id === current.id) : -1;

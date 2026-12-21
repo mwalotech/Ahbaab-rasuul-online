@@ -5,6 +5,8 @@ import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useLanguage } from "@/hooks/useLanguage";
 import { formatTime } from "@/lib/utils";
 
+import FavButton from "@/components/user/FavButton";
+
 export default function AudioCard({ track, queue }: { track: AudioTrack; queue: AudioTrack[] }) {
   const p = useAudioPlayer();
   const { t } = useLanguage();
@@ -19,6 +21,7 @@ export default function AudioCard({ track, queue }: { track: AudioTrack; queue: 
         <p className="truncate text-sm">{track.title}</p>
         <p className="text-xs text-ink-dim">{formatTime(track.durationSec)}{track.src === null && `, ${t.common.sample}`}</p>
       </div>
+      <FavButton id={track.id} title={track.title} href="/audios" />
     </li>
   );
 }

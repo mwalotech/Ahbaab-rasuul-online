@@ -26,6 +26,10 @@ export default function AdminData({ tab }: { tab: DataTab }) {
     const { error } = await getBrowserClient().rpc("set_stream_access", { target: r.id, allowed: !r.can_stream });
     if (error) setNote("Imeshindikana kubadili ruhusa."); else await load();
   }
+  async function chat(r: Row) {
+    const { error } = await getBrowserClient().rpc("set_chat_block", { target: r.id, blocked: !r.chat_blocked });
+    if (error) setNote("Imeshindikana."); else await load();
+  }
   async function remove(table: string, id: string) {
     if (!window.confirm("Futa ujumbe huu?")) return;
     const { error } = await getBrowserClient().from(table).delete().eq("id", id);
@@ -44,6 +48,7 @@ export default function AdminData({ tab }: { tab: DataTab }) {
               <p className="text-xs text-ink-faint">{new Date(String(r.created_at)).toLocaleString()}</p>
             </div>
             {tab === "users" && r.role !== "admin" && <button onClick={() => toggle(r)} className="shrink-0 text-gold">{r.can_stream ? "Ondoa ruhusa ya live" : "Ruhusu live"}</button>}
+            {tab === "users" && r.role !== "admin" && <button onClick={() => chat(r)} className="shrink-0 text-red-300">{r.chat_blocked ? "Fungulia chat" : "Zuia chat"}</button>}
             {tab === "messages" && <button onClick={() => remove(r.table, String(r.id))} className="text-red-300">Futa</button>}
           </li>
         ))}

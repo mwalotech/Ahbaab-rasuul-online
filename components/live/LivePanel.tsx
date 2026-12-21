@@ -1,9 +1,12 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getBrowserClient } from "@/lib/supabase/browser";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 type Live = { id: string; title: string; youtube_id: string };
+import Chat from "./Chat";
+import LiveExtras from "./LiveExtras";
+
 const videoId = (url: string) => url.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/(?:live|embed)\/)([\w-]{11})/)?.[1];
 const field = "w-full rounded-lg border border-white/15 bg-obsidian-900/70 px-3 py-2.5 text-sm text-ink";
 
@@ -15,12 +18,22 @@ export default function LivePanel({ studio = false }: { studio?: boolean }) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState("");
 
+  const [watch, setWatch] = useState(false);
+  const seen = useRef<string | null>(null);
+
   const load = useCallback(async () => {
     if (!isSupabaseConfigured) return;
     const db = getBrowserClient();
     const { data } = await db.from("live_sessions").select("id,title,youtube_id").is("ended_at", null).maybeSingle();
     setLive(data as Live | null);
-    if (studio) setAllowed((await db.rpc("can_stream")).data === true);
+    if (data && seen.current !== data.id) {
+      seen.current = data.id as string;
+      try {
+        if (localStorage.getItem("saver") !== "1") setWatch(true);
+        if (Notification.permission === "granted") (await navigator.serviceWorker.ready).showNotification("Live imeanza", { body: String(data.title) });
+      } catch {}
+    }
+    setAllowed((await db.rpc("can_stream")).data === true);
   }, [studio]);
   useEffect(() => { void load(); const i = setInterval(load, 20000); return () => clearInterval(i); }, [load]);
 
@@ -43,9 +56,12 @@ export default function LivePanel({ studio = false }: { studio?: boolean }) {
       {live ? (
         <>
           <h2 className="font-display text-xl">{live.title}</h2>
-          <iframe className="aspect-video w-full rounded-xl" src={`https://www.youtube-nocookie.com/embed/${live.youtube_id}`} title={live.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+          {watch ? <iframe className="aspect-video w-full rounded-xl" src={`https://www.youtube-nocookie.com/embed/${live.youtube_id}`} title={live.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /> : <button onClick={() => setWatch(true)} className="w-full rounded-xl border border-white/10 p-8 text-sm">Gusa kutazama (inatumia data)</button>}
+          <a href={`https://wa.me/?text=${encodeURIComponent(`${live.title} https://youtu.be/${live.youtube_id}`)}`} target="_blank" rel="noreferrer" className="text-sm text-gold">Share WhatsApp</a>
         </>
       ) : <p className="rounded-xl border border-white/10 p-8 text-center text-sm text-ink-dim">Hakuna matangazo ya live kwa sasa.</p>}
+      {live && <Chat session={live.id} moderator={allowed} />}
+      <button className="text-sm text-gold" onClick={async () => { try { await navigator.serviceWorker.register("/sw.js"); setError((await Notification.requestPermission()) === "granted" ? "" : "Arifa zimekataliwa."); } catch { setError("Simu hii haikubali arifa."); } }}>Washa arifa za live</button>
       {studio && !allowed && <p className="text-sm text-amber-200">Huna ruhusa ya live. <a href="/login?next=/studio" className="underline">Ingia</a> au muombe admin.</p>}
       {studio && allowed && (live ? <button onClick={stop} className="rounded-lg bg-red-600 px-4 py-2 text-sm">Simamisha live</button> : (
         <form onSubmit={start} className="space-y-3">
@@ -55,6 +71,7 @@ export default function LivePanel({ studio = false }: { studio?: boolean }) {
         </form>
       ))}
       <p role="alert" className="text-sm text-red-300">{error}</p>
+      <LiveExtras studio={studio && allowed} />
     </div>
   );
 }
