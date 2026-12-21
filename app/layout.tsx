@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/playfair-display/wght-italic.css";
+import "@fontsource/amiri/arabic-400.css";
+import "@fontsource/amiri/arabic-700.css";
+import "./globals.css";
+import { LanguageProvider } from "@/contexts/LanguageContext";
+import { ContentProvider } from "@/contexts/ContentContext";
+import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext";
+import { isLocale, LOCALES } from "@/data/translations";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import MainShell from "@/components/layout/MainShell";
+import PersistentAudioPlayer from "@/components/media/PersistentAudioPlayer";
+
+export const metadata: Metadata = { title: "Ahbaab Rasuul Online", description: "Videos, audios, library and live sessions for the Ahbaab Rasuul community." };
+export const viewport: Viewport = { themeColor: "#030805" };
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const c = (await cookies()).get("lang")?.value;
+  const locale = isLocale(c) ? c : "en";
+  const dir = LOCALES.find((l) => l.code === locale)?.dir ?? "ltr";
+  return (
+    <html lang={locale} dir={dir}>
+      <body>
+        <LanguageProvider initial={locale}>
+          <ContentProvider>
+            <AudioPlayerProvider>
+              <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-emerald focus:px-3 focus:py-2 focus:text-obsidian-950">Skip to content</a>
+              <Navbar />
+              <MainShell><div className="preloader" aria-hidden><img src="/images/logo.png" alt="" width={120} className="spin3d" /></div>{children}</MainShell>
+              <Footer />
+              <PersistentAudioPlayer />
+            </AudioPlayerProvider>
+          </ContentProvider>
+        </LanguageProvider>
+      </body>
+    </html>
+  );
+}

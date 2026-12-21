@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Playfair Display Variable", Georgia, serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+html { color-scheme: dark; scroll-behavior: smooth; }
+body { background: #030805; color: #eef5ef; font-family: var(--font-body); min-height: 100vh; }
+html[lang="ar"] body, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-family: var(--font-arabic); }
+:focus-visible { outline: 2px solid #f3c65a; outline-offset: 3px; border-radius: 6px; }
+@layer components {
+  .glass { @apply border border-white/10 bg-white/[0.04] backdrop-blur-md; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .container-wide { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+  .page-title { @apply font-display text-3xl sm:text-4xl text-ink mb-2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Muonekano wa kisinema */
+@keyframes spin3d { to { transform: rotateY(360deg); } }
+@keyframes preout { to { opacity: 0; visibility: hidden; } }
+@keyframes drift { to { background-position: 200% 0; } }
+.spin3d { display: inline-block; animation: spin3d 9s linear infinite; filter: drop-shadow(0 0 10px #02b905aa); }
+.preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #031503; animation: preout .5s 1.3s forwards; }
+.globe { border-radius: 50%; background: repeating-linear-gradient(90deg, transparent 0 9%, #31f53155 9.4% 10%), repeating-linear-gradient(0deg, transparent 0 24px, #31f53133 25px 26px); background-size: 200% 100%, auto; box-shadow: inset -50px -20px 90px #000, inset 10px 0 50px #02b90566, 0 0 90px #02b90555; animation: drift 24s linear infinite; }
+.glass { transition: box-shadow .3s, border-color .3s; }
+.glass:hover { border-color: #02b905; box-shadow: 0 0 30px -8px #02b905; }
+main button, main a, main img { transition: transform .25s, filter .25s, color .25s; }
+main button:not(:disabled):hover, main img:hover { filter: brightness(1.12) drop-shadow(0 0 8px #02b90577); }
+@media (prefers-reduced-motion: reduce) { .spin3d, .globe { animation: none; } }
