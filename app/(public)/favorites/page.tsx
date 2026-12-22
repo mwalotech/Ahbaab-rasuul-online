@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { getBrowserClient } from "@/lib/supabase/browser";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
@@ -14,9 +15,9 @@ export default function FavoritesPage() {
   return (
     <div>
       <h1 className="page-title mb-6">Vipendwa vyangu</h1>
-      {!items.length && <p className="text-sm text-ink-dim">Hakuna bado. <a href="/login?next=/favorites" className="text-gold">Ingia</a> kuona ulivyohifadhi.</p>}
+      {!items.length && <p className="text-sm text-ink-dim">Hakuna bado. <Link href="/login?next=/favorites" className="text-gold">Ingia</Link> kuona ulivyohifadhi.</p>}
       <ul className="space-y-2">{items.map((f) => (
-        <li key={f.item_id} className="flex justify-between gap-3 text-sm"><a href={f.href}>{f.title}</a>
+        <li key={f.item_id} className="flex justify-between gap-3 text-sm"><Link href={f.href}>{f.title}</Link>
           <button className="text-red-300" onClick={async () => { await getBrowserClient().from("favorites").delete().eq("item_id", f.item_id); await load(); }}>Ondoa</button></li>
       ))}</ul>
     </div>

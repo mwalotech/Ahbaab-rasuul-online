@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import { getBrowserClient } from "@/lib/supabase/browser";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export default function ResetPage() {
   const [note, setNote] = useState("");
   return (
     <form className="mx-auto max-w-md space-y-3" onSubmit={async (e) => {
       e.preventDefault();
+      if (!isSupabaseConfigured) return setNote("Huduma hii haijawashwa bado.");
       const password = String(new FormData(e.currentTarget).get("password"));
       const { error } = await getBrowserClient().auth.updateUser({ password });
       setNote(error ? "Imeshindikana. Omba link mpya." : "Password imebadilishwa.");

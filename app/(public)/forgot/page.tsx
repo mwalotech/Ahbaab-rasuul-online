@@ -1,12 +1,14 @@
 "use client";
 import { useState } from "react";
 import { getBrowserClient } from "@/lib/supabase/browser";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 export default function ForgotPage() {
   const [note, setNote] = useState("");
   return (
     <form className="mx-auto max-w-md space-y-3" onSubmit={async (e) => {
       e.preventDefault();
+      if (!isSupabaseConfigured) return setNote("Huduma hii haijawashwa bado.");
       const email = String(new FormData(e.currentTarget).get("email"));
       const { error } = await getBrowserClient().auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/reset` });
       setNote(error ? "Imeshindikana, jaribu tena baadaye." : "Kama email imesajiliwa, utapokea link. Ifungue kwenye browser hii hii.");

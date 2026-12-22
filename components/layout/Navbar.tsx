@@ -58,12 +58,15 @@ export default function Navbar() {
     router.refresh();
   }
 
+  // Also close the menu on browser back/forward.
+  useEffect(() => setOpen(false), [pathname]);
+
   const solid = scrolled || pathname !== "/";
   return (
     <header className={cn("fixed inset-x-0 top-0 z-40 transition-colors duration-300", solid ? "border-b border-emerald/30 bg-obsidian-950/70 shadow-glow backdrop-blur-xl" : "bg-white/5 backdrop-blur-sm")}>
       <div className="container-wide flex h-20 items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2.5" aria-label={t.brand}>
-          <Logo size={56} />
+          <Logo size={64} label="" />
           <span className="hidden whitespace-nowrap font-display text-lg leading-tight sm:block xl:hidden 2xl:block">{t.brand}</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
@@ -85,7 +88,7 @@ export default function Navbar() {
           ) : (
             <Link href="/login" className="hidden whitespace-nowrap rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-obsidian-950 hover:bg-gold-light sm:block">{t.nav.login}</Link>
           )}
-          <button className="rounded p-2 hover:bg-white/10 xl:hidden" aria-label={t.nav.menu} onClick={() => setOpen(true)}><Menu size={22} /></button>
+          <button type="button" className="shrink-0 rounded p-2 hover:bg-white/10" aria-label={t.nav.menu} aria-haspopup="dialog" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(true)}><Menu size={24} /></button>
         </div>
       </div>
       <MobileNav open={open} onClose={() => setOpen(false)} onLogout={logout} role={role} />

@@ -11,8 +11,8 @@ export default function MobileNav({ open, onClose, onLogout, role }: { open: boo
   const { t } = useLanguage();
   const pathname = usePathname();
   return (
-    <Drawer open={open} onClose={onClose} title={t.nav.menu}>
-      <nav aria-label="Mobile" className="flex flex-col gap-1">
+    <Drawer id="side-menu" open={open} onClose={onClose} title={t.nav.menu}>
+      <nav aria-label={t.nav.menu} className="flex flex-col gap-1">
         {NAV_ITEMS.map((i) => (
           <Link key={i.href} href={i.href} onClick={onClose} aria-current={pathname === i.href ? "page" : undefined}
             className={cn("rounded-lg px-3 py-2.5 text-base", pathname === i.href ? "bg-gold/10 text-gold" : "text-ink-dim hover:bg-white/5")}>

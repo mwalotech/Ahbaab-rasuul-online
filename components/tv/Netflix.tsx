@@ -27,14 +27,16 @@ export function Row({ items, onSelect }: { items: VideoItem[]; onSelect: (v: Vid
     const i = setInterval(() => {
       const el = ref.current;
       if (!el || paused.current) return;
-      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) el.scrollTo({ left: 0, behavior: "smooth" });
-      else el.scrollBy({ left: 1 });
+      // In Arabic (RTL) scrollLeft counts downwards from 0.
+      const rtl = getComputedStyle(el).direction === "rtl";
+      if (Math.abs(el.scrollLeft) + el.clientWidth >= el.scrollWidth - 2) el.scrollTo({ left: 0, behavior: "smooth" });
+      else el.scrollBy({ left: rtl ? -1 : 1 });
     }, 40);
     return () => clearInterval(i);
   }, []);
   const hold = (v: boolean) => () => { paused.current = v; };
   return (
-    <div ref={ref} onMouseEnter={hold(true)} onMouseLeave={hold(false)} onTouchStart={hold(true)} className="flex gap-4 overflow-x-auto px-2 py-4">
+    <div ref={ref} onMouseEnter={hold(true)} onMouseLeave={hold(false)} onTouchStart={hold(true)} onTouchEnd={() => setTimeout(hold(false), 3000)} onTouchCancel={hold(false)} className="flex gap-4 overflow-x-auto px-2 py-4">
       {items.map((v) => <div key={v.id} className="shrink-0 rounded-xl transition duration-300 hover:z-10 hover:scale-110 hover:shadow-glow"><VideoCard video={v} onSelect={onSelect} /></div>)}
     </div>
   );

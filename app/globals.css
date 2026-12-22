@@ -23,13 +23,21 @@ html[lang="ar"] body, html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3
 
 /* Muonekano wa kisinema */
 @keyframes spin3d { to { transform: rotateY(360deg); } }
+@keyframes caret { 50% { opacity: 0; } }
 @keyframes preout { to { opacity: 0; visibility: hidden; } }
 @keyframes drift { to { background-position: 200% 0; } }
-.spin3d { display: inline-block; animation: spin3d 9s linear infinite; filter: drop-shadow(0 0 10px #02b905aa); }
+/* The glow and perspective sit on the wrapper: a filter on the spinning element would flatten the 3D. */
+.logo3d { display: inline-block; flex-shrink: 0; perspective: 700px; filter: drop-shadow(0 0 10px #02b905aa); }
+.logo3d-spin { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: spin3d 9s linear infinite; }
+.logo3d img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transition: none; }
+.logo3d img:hover, main .logo3d img:hover { filter: none; }
+.logo3d img.logo3d-edge, main .logo3d img.logo3d-edge:hover { filter: brightness(.45); }
+.logo3d-face { backface-visibility: hidden; }
+.type-caret { display: inline-block; width: 0; height: .9em; vertical-align: -.08em; border-inline-end: 3px solid #31f531; animation: caret .9s step-end infinite; }
 .preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #031503; animation: preout .5s 1.3s forwards; }
 .globe { border-radius: 50%; background: repeating-linear-gradient(90deg, transparent 0 9%, #31f53155 9.4% 10%), repeating-linear-gradient(0deg, transparent 0 24px, #31f53133 25px 26px); background-size: 200% 100%, auto; box-shadow: inset -50px -20px 90px #000, inset 10px 0 50px #02b90566, 0 0 90px #02b90555; animation: drift 24s linear infinite; }
 .glass { transition: box-shadow .3s, border-color .3s; }
 .glass:hover { border-color: #02b905; box-shadow: 0 0 30px -8px #02b905; }
 main button, main a, main img { transition: transform .25s, filter .25s, color .25s; }
 main button:not(:disabled):hover, main img:hover { filter: brightness(1.12) drop-shadow(0 0 8px #02b90577); }
-@media (prefers-reduced-motion: reduce) { .spin3d, .globe { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .logo3d-spin, .globe { animation: none; } }

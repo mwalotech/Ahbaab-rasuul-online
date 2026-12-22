@@ -10,6 +10,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ContentProvider } from "@/contexts/ContentContext";
 import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext";
 import { isLocale, LOCALES } from "@/data/translations";
+import Logo from "@/components/layout/Logo";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MainShell from "@/components/layout/MainShell";
@@ -30,7 +31,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <AudioPlayerProvider>
               <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-emerald focus:px-3 focus:py-2 focus:text-obsidian-950">Skip to content</a>
               <Navbar />
-              <MainShell><div className="preloader" aria-hidden><img src="/images/logo.png" alt="" width={120} className="spin3d" /></div>{children}</MainShell>
+              <MainShell><div className="preloader" aria-hidden><Logo size={160} label="" /></div>{children}</MainShell>
               <Footer />
               <PersistentAudioPlayer />
             </AudioPlayerProvider>

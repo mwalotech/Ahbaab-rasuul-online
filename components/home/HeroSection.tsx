@@ -6,6 +6,8 @@ import { Radio, Headphones, Tv } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useContent } from "@/contexts/ContentContext";
+import Logo from "@/components/layout/Logo";
+import TypingTitle from "./TypingTitle";
 
 export default function HeroSection() {
   const { t } = useLanguage();
@@ -63,10 +65,9 @@ export default function HeroSection() {
 
       <div className="container-wide relative z-10 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <motion.div {...enter(0.1)} className="mb-4"><span className="spin3d"><img src="/images/logo.png" alt="" width={120} /></span></motion.div>
+          <motion.div {...enter(0.1)} className="mb-4"><Logo size={180} label="" /></motion.div>
           <motion.h1 {...enter(0.2, 30)} className="font-display text-5xl font-semibold leading-[1.05] tracking-tight text-white drop-shadow-lg sm:text-6xl lg:text-7xl">
-            {t.home.titleLead}
-            <span className="mt-1 block italic text-gold">{t.home.titleAccent}</span>
+            <TypingTitle lead={t.home.titleLead} accent={t.home.titleAccent} />
           </motion.h1>
           <motion.span {...enter(0.5, 0)} className="mt-3 block h-px w-40 bg-gradient-to-r from-gold to-transparent" aria-hidden />
           <motion.p {...enter(0.45)} className="mt-6 max-w-md text-lg leading-relaxed text-white/80">{t.home.subtitle}</motion.p>
