@@ -4,8 +4,8 @@ import { useContent } from "@/contexts/ContentContext";
 import { useLanguage } from "@/hooks/useLanguage";
 import { catLabel, matchesQuery } from "@/lib/utils";
 import type { VideoItem } from "@/types";
-import { Row, Trailer } from "@/components/tv/Netflix";
-import VideoPlayer from "@/components/media/VideoPlayer";
+import FavButton from "@/components/user/FavButton";
+import { FullVideo, Row, Trailer } from "@/components/tv/Netflix";
 import { Input } from "@/components/ui/Input";
 import Modal from "@/components/ui/Modal";
 import EmptyState from "@/components/ui/EmptyState";
@@ -17,6 +17,7 @@ export default function AhbaabTvPage() {
   const [cat, setCat] = useState("all");
   const [selected, setSelected] = useState<VideoItem | null>(null);
 
+  const [info, setInfo] = useState(false);
   const categories = useMemo(() => Array.from(new Set(state.videos.map((v) => v.category))), [state.videos]);
   const filtered = state.videos.filter((v) => (cat === "all" || v.category === cat) && matchesQuery(q, v.title, v.description));
   const featured = state.videos.find((v) => v.featured) ?? state.videos[0];
@@ -25,7 +26,8 @@ export default function AhbaabTvPage() {
   return (
     <div>
       <h1 className="page-title">{t.tv.title}</h1>
-      {featured && !selected && <Trailer video={featured} onPlay={() => setSelected(featured)} />}
+      {featured && !selected && !info && <Trailer video={featured} onPlay={() => setSelected(featured)} onInfo={() => setInfo(true)} />}
+      <Modal open={info} onClose={() => setInfo(false)} title={featured?.title ?? ""}><p className="text-sm text-ink-dim">{featured?.description}</p></Modal>
       <div className="mb-6 grid gap-4 sm:grid-cols-[1fr_auto]">
         <Input label={t.common.search} type="search" value={q} onChange={(e) => setQ(e.target.value)} />
         <div role="group" aria-label={t.tv.categories} className="flex flex-wrap items-end gap-2">
@@ -43,7 +45,7 @@ export default function AhbaabTvPage() {
         </section>
       ))}
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.title ?? t.tv.player}>
-        {selected && <><VideoPlayer video={selected} /><p className="mt-3 text-sm text-ink-dim">{selected.description}</p></>}
+        {selected && <><FullVideo key={selected.id} video={selected} /><FavButton key={"f" + selected.id} id={selected.id} title={selected.title} href="/ahbaab-tv" /><p className="mt-3 text-sm text-ink-dim">{selected.description}</p></>}
       </Modal>
     </div>
   );

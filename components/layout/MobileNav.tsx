@@ -19,6 +19,7 @@ export default function MobileNav({ open, onClose, onLogout, role }: { open: boo
             {t.nav[i.key]}
           </Link>
         ))}
+        <Link href="/faq" onClick={onClose} className="rounded-lg px-3 py-2.5 text-ink-dim hover:bg-white/5">FAQ</Link>
         {role === "admin" && <Link href="/admin" onClick={onClose} className="rounded-lg px-3 py-2.5 text-ink-dim hover:bg-white/5">{t.nav.admin}</Link>}
         {role ? (
           <button onClick={() => { onClose(); onLogout(); }} className="rounded-lg px-3 py-2.5 text-start text-ink-dim hover:bg-white/5">{t.nav.logout}</button>
