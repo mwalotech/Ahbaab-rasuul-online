@@ -5,7 +5,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 
 // Weka link ya TikTok hapa; icon itaanza kufunguka yenyewe.
 const SOCIALS = [
-  { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/ahbaaburrasuul?dmpr=MTQ3ZGk4MmE5b292Zg==" },
+  { name: "Instagram", icon: Instagram, href: "https://www.instagram.com/ahbaabrasuulitz?avpt=MTJvNTB1emp1MHd2Yw==" },
   { name: "TikTok", icon: Music2, href: "" },
   { name: "YouTube", icon: Youtube, href: "https://youtube.com/@ahbaabrasuulitz4963?si=bqOg6P9nabsNdjpS" },
 ];
