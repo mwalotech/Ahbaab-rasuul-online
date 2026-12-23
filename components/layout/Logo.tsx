@@ -10,12 +10,12 @@ export default function Logo({ size = 44, label = "Ahbaab Rasuul" }: { size?: nu
       <span className="logo3d-spin">
         {Array.from({ length: DEPTH }, (_, i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={i} src="/images/logo-3d.png" alt="" className="logo3d-edge" style={{ transform: `translateZ(${i * step - half}px)` }} />
+          <img key={i} src="/images/logo-v2.png" alt="" className="logo3d-edge" style={{ transform: `translateZ(${i * step - half}px)` }} />
         ))}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/logo-3d.png" alt="" className="logo3d-face" style={{ transform: `translateZ(${half + step}px)` }} />
+        <img src="/images/logo-v2.png" alt="" className="logo3d-face" style={{ transform: `translateZ(${half + step}px)` }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/logo-3d.png" alt="" className="logo3d-face" style={{ transform: `rotateY(180deg) translateZ(${half + step}px)` }} />
+        <img src="/images/logo-v2.png" alt="" className="logo3d-face" style={{ transform: `rotateY(180deg) translateZ(${half + step}px)` }} />
       </span>
     </span>
   );

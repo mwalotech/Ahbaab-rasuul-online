@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, Globe2 } from "lucide-react";
+import { Menu, Globe2, Search, User } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
+import Notifications from "./Notifications";
 import { useLanguage } from "@/hooks/useLanguage";
 import { LOCALES } from "@/data/translations";
 import { signOut } from "@/lib/services/authService";
@@ -35,6 +37,7 @@ export default function Navbar() {
   const { t } = useLanguage();
   const pathname = usePathname();
   const router = useRouter();
+  const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [role, setRole] = useState<Role | null>(null);
@@ -80,10 +83,13 @@ export default function Navbar() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <Link href="/search" aria-label="Search" className="rounded p-2 hover:bg-white/10"><Search size={20} /></Link>
+          {user && <Notifications userId={user.id} />}
+          {user && <Link href="/profile" aria-label="Profile" className="rounded p-2 hover:bg-white/10"><User size={20} /></Link>}
           <div className="hidden sm:block"><LanguageSelect /></div>
           {role === "admin" && <Link href="/admin" className="hidden rounded-lg px-3 py-2 text-sm text-white/80 hover:text-gold-light sm:block">{t.nav.admin}</Link>}
-          {role ? (
+          {user ? (
             <button onClick={logout} className="hidden whitespace-nowrap rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-obsidian-950 hover:bg-gold-light sm:block">{t.nav.logout}</button>
           ) : (
             <Link href="/login" className="hidden whitespace-nowrap rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-obsidian-950 hover:bg-gold-light sm:block">{t.nav.login}</Link>
@@ -91,7 +97,7 @@ export default function Navbar() {
           <button type="button" className="shrink-0 rounded p-2 hover:bg-white/10" aria-label={t.nav.menu} aria-haspopup="dialog" aria-expanded={open} aria-controls="side-menu" onClick={() => setOpen(true)}><Menu size={24} /></button>
         </div>
       </div>
-      <MobileNav open={open} onClose={() => setOpen(false)} onLogout={logout} role={role} />
+      <MobileNav open={open} onClose={() => setOpen(false)} onLogout={logout} role={role} loggedIn={!!user} />
     </header>
   );
 }

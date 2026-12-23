@@ -1,11 +1,13 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useContent } from "@/contexts/ContentContext";
 import { useLanguage } from "@/hooks/useLanguage";
 import { catLabel, matchesQuery } from "@/lib/utils";
 import type { VideoItem } from "@/types";
 import FavButton from "@/components/user/FavButton";
-import { FullVideo, Row, Trailer } from "@/components/tv/Netflix";
+import { Row, Trailer } from "@/components/tv/Netflix";
+import VideoStage from "@/components/tv/VideoStage";
+import ShareButtons from "@/components/share/ShareButtons";
 import { Input } from "@/components/ui/Input";
 import Modal from "@/components/ui/Modal";
 import EmptyState from "@/components/ui/EmptyState";
@@ -18,6 +20,12 @@ export default function AhbaabTvPage() {
   const [selected, setSelected] = useState<VideoItem | null>(null);
 
   const [info, setInfo] = useState(false);
+  // Open a shared link such as /ahbaab-tv?v=123
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("v");
+    const v = state.videos.find((x) => x.id === id);
+    if (v) setSelected(v);
+  }, [state.videos]);
   const categories = useMemo(() => Array.from(new Set(state.videos.map((v) => v.category))), [state.videos]);
   const filtered = state.videos.filter((v) => (cat === "all" || v.category === cat) && matchesQuery(q, v.title, v.description));
   const featured = state.videos.find((v) => v.featured) ?? state.videos[0];
@@ -41,11 +49,11 @@ export default function AhbaabTvPage() {
       {rows.length === 0 ? <EmptyState message={t.common.noResults} /> : rows.map(({ c, items }) => (
         <section key={c} className="mb-8" aria-label={catLabel(t.categories, c)}>
           <h2 className="mb-3 font-display text-xl">{catLabel(t.categories, c)}</h2>
-          <Row items={items} onSelect={setSelected} />
+          <Row items={items} onSelect={setSelected} badge={(v) => (v.featured ? "TRENDING" : state.videos.slice(-3).includes(v) ? "NEW" : null)} />
         </section>
       ))}
       <Modal open={!!selected} onClose={() => setSelected(null)} title={selected?.title ?? t.tv.player}>
-        {selected && <><FullVideo key={selected.id} video={selected} /><FavButton key={"f" + selected.id} id={selected.id} title={selected.title} href="/ahbaab-tv" /><p className="mt-3 text-sm text-ink-dim">{selected.description}</p></>}
+        {selected && <><VideoStage key={selected.id} video={selected} /><div className="mt-2 flex flex-wrap items-center justify-between gap-2"><FavButton key={"f" + selected.id} id={selected.id} title={selected.title} href={`/ahbaab-tv?v=${selected.id}`} /><ShareButtons title={selected.title} path={`/ahbaab-tv?v=${selected.id}`} /></div><p className="mt-3 text-sm text-ink-dim">{selected.description}</p></>}
       </Modal>
     </div>
   );

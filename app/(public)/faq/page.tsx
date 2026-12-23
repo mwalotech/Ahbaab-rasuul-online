@@ -7,31 +7,31 @@ import { ChevronDown } from "lucide-react";
 const FAQS: Record<string, [string, string][]> = {
   General: [
     ["What is Ahbaab Rasuul?", "Ahbaab Rasuul is an Islamic online platform for learning, listening, and watching Islamic content - including videos, audio books, Qur'an, duas, live sessions, news and events."],
-    ["Is Ahbaab Rasuul free to use?", "Yes, most content is free. You can watch Ahbaab TV, listen to audios, and read books in the Library without paying. An account only helps you save your progress and join live sessions."],
+    ["Is Ahbaab Rasuul free to use?", "Yes, everything is free. Guests can preview videos, audios and books. A free account unlocks full videos, full audio, whole books, downloads and live chat. No payment, no card."],
     ["Who is this platform for?", "For everyone who wants to learn Islam - students, teachers, and anyone who loves the Prophet Muhammad ﷺ and wants beneficial knowledge."],
   ],
   "Ahbaab TV": [
     ["How do I watch videos on Ahbaab TV?", "Go to Ahbaab TV page. A trailer will play automatically at the top. Click the Play button to watch the full video."],
-    ["What is the difference between the trailer and the full video?", "The trailer is a short preview that plays automatically. The full video is the complete video that plays when you click Play."],
+    ["What is the difference between the trailer and the full video?", "The trailer is a short preview that plays automatically. Click Play for the video: guests see the first 30 seconds, members see all of it."],
     ["Why are videos arranged in rows?", "We arrange videos in rows like Netflix so you can easily find videos by category - Lectures, Seerah, Duas, and more."],
   ],
   "Audio Books": [
     ["Which audio books are available?", "Currently we have Burdah, Al-Hikam, Twayibal Asmaa, Balagha, and more books will be added."],
-    ["How do I listen to a book?", "Go to Audio page, click a book, then you will see its audios from Audio 1 to Audio 20. Click play to listen."],
+    ["How do I listen to a book?", "Go to Audio page and click a book to see its audios. Guests can hear 30 seconds of the first audio; a free account unlocks them all."],
     ["Can I listen while using other pages?", "Yes, our audio player stays at the bottom like Spotify, so you can continue listening while you browse."],
   ],
   Library: [
     ["What books are in the Library?", "We have Qur'an Soft Copy, Burdah, Twayyibal Asmaa, Ahbaab Duas, and other Islamic books."],
     ["How do I read the Qur'an online?", "Go to Library, open Qur'an Soft Copy, choose a Surah, and read it there. More features will be added."],
-    ["Can I download books?", "Yes, some books have a Download / Read Now button. Click the book to open it."],
+    ["Can I download books?", "Yes, with a free account. Guests can read the first 2 pages of a book."],
   ],
   "Online Session": [
     ["How do I join an Online Session?", "Go to Online Session page. If a session is LIVE, you will see a red LIVE badge. Click to join."],
-    ["Can I like, comment, and subscribe during Live?", "Yes! Tap the heart icon to like, type in the comment box to comment, and click Subscribe / Follow to follow the channel."],
+    ["Can I like, comment, and subscribe during Live?", "Yes, with a free account. Guests can watch the live video muted. Members can like, comment, ask questions and follow."],
     ["What if I miss a live session?", "Don't worry, the recorded session will be uploaded to Ahbaab TV so you can watch it later."],
   ],
   Account: [
-    ["How do I create an account?", "Click Login, then Register / Create Account. Fill your email and password."],
+    ["How do I create an account?", "Tap Join Free, then continue with Google or fill your name, email and password."],
     ["Can I login with Google?", 'Yes, click "Continue with Google" on the Login page for faster login.'],
     ["I forgot my password, what do I do?", 'Click "Forget My Password" on the Login page and follow the instructions sent to your email.'],
   ],

@@ -10,7 +10,7 @@ export default function LoginLayout({ children }: { children: React.ReactNode })
       <Logo size={128} />
       <p className="mt-2 font-display text-2xl">Welcome Back</p>
       <div className="mt-4 text-start">{children}</div>
-      {isSupabaseConfigured && <button onClick={() => void getBrowserClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin } })} className="mt-4 w-full rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black">Continue with Google</button>}
+      {isSupabaseConfigured && <button onClick={() => void getBrowserClient().auth.signInWithOAuth({ provider: "google", options: { redirectTo: `${location.origin}/welcome` } })} className="mt-4 w-full rounded-lg bg-white px-4 py-3 text-sm font-semibold text-black">Continue with Google</button>}
       <p className="mt-4 text-sm">Don’t have an account? <Link href="/register" className="text-emerald-glow">Create Account</Link></p>
       <Link href="/forgot" className="text-sm text-emerald-glow">Forgot My Password</Link>
     </div>

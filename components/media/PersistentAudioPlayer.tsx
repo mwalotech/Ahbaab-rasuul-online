@@ -3,10 +3,12 @@ import { Play, Pause, SkipBack, SkipForward, Volume2, VolumeX, X } from "lucide-
 import { useAudioPlayer } from "@/hooks/useAudioPlayer";
 import { useLanguage } from "@/hooks/useLanguage";
 import { formatTime } from "@/lib/utils";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function PersistentAudioPlayer() {
   const p = useAudioPlayer();
   const { t } = useLanguage();
+  const { isGuest } = useAuth();
   if (!p.current) return null;
 
   const playing = p.status === "playing";
@@ -16,8 +18,10 @@ export default function PersistentAudioPlayer() {
   return (
     <section aria-label={t.player.label} className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-obsidian-900/95 backdrop-blur-md">
       <div className="container-page flex flex-wrap items-center gap-x-4 gap-y-1 py-2">
+        <div aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald to-emerald-deep font-display text-lg">{p.current.series.charAt(0)}</div>
         <div className="min-w-0 flex-1 basis-40">
           <p className="truncate text-sm">{p.current.title}</p>
+          {isGuest && <p className="text-xs text-emerald-glow">30s preview</p>}
           {msg && <p role="status" className="truncate text-xs text-ink-dim">{msg}</p>}
         </div>
         <div className="flex items-center">

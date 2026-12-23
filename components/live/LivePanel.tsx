@@ -7,6 +7,8 @@ type Live = { id: string; title: string; youtube_id: string };
 import Reactions from "./Reactions";
 import Chat from "./Chat";
 import LiveExtras from "./LiveExtras";
+import { useAuth } from "@/contexts/AuthContext";
+import { useLock } from "@/contexts/LockContext";
 
 const videoId = (url: string) => url.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/(?:live|embed)\/)([\w-]{11})/)?.[1];
 const field = "w-full rounded-lg border border-white/15 bg-obsidian-900/70 px-3 py-2.5 text-sm text-ink";
@@ -21,6 +23,8 @@ export default function LivePanel({ studio = false }: { studio?: boolean }) {
 
   const [watch, setWatch] = useState(false);
   const seen = useRef<string | null>(null);
+  const { isGuest, isLoggedIn } = useAuth();
+  const { guard } = useLock();
 
   const load = useCallback(async () => {
     if (!isSupabaseConfigured) return;
@@ -58,12 +62,13 @@ export default function LivePanel({ studio = false }: { studio?: boolean }) {
         <>
           <h2 className="font-display text-xl">{live.title}</h2>
           <Reactions session={live.id} />
-          {watch ? <iframe className="aspect-video w-full rounded-xl" src={`https://www.youtube-nocookie.com/embed/${live.youtube_id}`} title={live.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /> : <button onClick={() => setWatch(true)} className="w-full rounded-xl border border-white/10 p-8 text-sm">Gusa kutazama (inatumia data)</button>}
+          {watch ? <iframe className="aspect-video w-full rounded-xl" key={isLoggedIn ? "member" : "guest"} src={`https://www.youtube-nocookie.com/embed/${live.youtube_id}${isGuest ? "?autoplay=1&mute=1&controls=0&disablekb=1&playsinline=1" : ""}`} title={live.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen={!isGuest} /> : <button onClick={() => setWatch(true)} className="w-full rounded-xl border border-white/10 p-8 text-sm">Gusa kutazama (inatumia data)</button>}
           <a href={`https://wa.me/?text=${encodeURIComponent(`${live.title} https://youtu.be/${live.youtube_id}`)}`} target="_blank" rel="noreferrer" className="text-sm text-gold">Share WhatsApp</a>
         </>
       ) : <p className="rounded-xl border border-white/10 p-8 text-center text-sm text-ink-dim">Hakuna matangazo ya live kwa sasa.</p>}
+      {isGuest && live && <p className="text-sm text-ink-dim">Unatazama kama Guest (bila sauti). Jisajili bure kusikia, ku-like, kuuliza na ku-comment.</p>}
       {live && <Chat session={live.id} moderator={allowed} />}
-      <button className="text-sm text-gold" onClick={async () => { try { await navigator.serviceWorker.register("/sw.js"); setError((await Notification.requestPermission()) === "granted" ? "" : "Arifa zimekataliwa."); } catch { setError("Simu hii haikubali arifa."); } }}>Follow (arifa za live)</button>
+      <button className="text-sm text-gold" onClick={async () => { if (guard("notify")) return; try { await navigator.serviceWorker.register("/sw.js"); setError((await Notification.requestPermission()) === "granted" ? "" : "Arifa zimekataliwa."); } catch { setError("Simu hii haikubali arifa."); } }}>Follow (arifa za live)</button>
       {studio && !allowed && <p className="text-sm text-amber-200">Huna ruhusa ya live. <a href="/login?next=/studio" className="underline">Ingia</a> au muombe admin.</p>}
       {studio && allowed && (live ? <button onClick={stop} className="rounded-lg bg-red-600 px-4 py-2 text-sm">Simamisha live</button> : (
         <form onSubmit={start} className="space-y-3">

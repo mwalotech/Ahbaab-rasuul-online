@@ -44,3 +44,8 @@ main button:not(:disabled):hover, main img:hover { filter: brightness(1.12) drop
 
 @keyframes draw { to { stroke-dashoffset: 0; } }
 .tick { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1s .6s ease-in-out forwards; }
+
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; border-radius: 9999px; background: #02b905; color: #031503; padding: .6rem 1.4rem; font-weight: 600; font-size: .875rem; transition: box-shadow .2s, background .2s; }
+.btn-primary:hover { background: #31f531; box-shadow: 0 0 22px #02b905aa; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border-radius: 9999px; border: 1px solid #ffffff33; padding: .6rem 1.4rem; font-size: .875rem; }
+.btn-ghost:hover { border-color: #02b905; box-shadow: 0 0 16px #02b90566; }

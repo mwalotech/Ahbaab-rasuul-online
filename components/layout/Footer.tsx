@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 import Link from "next/link";
 import { Instagram, Music2, Youtube } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -17,7 +18,7 @@ export default function Footer() {
       <div className="container-wide space-y-1 text-sm text-ink-dim">
         <p className="font-display text-base text-ink">{t.brand}</p>
         <p>{t.footer.tagline}</p>
-        <p className="flex flex-wrap gap-4 text-gold"><Link href="/faq">FAQ</Link><Link href="/about">About</Link><Link href="/archive">Archive</Link><Link href="/help-feedback">Help</Link><Link href="/register">Jisajili</Link><Link href="/favorites">Vipendwa</Link><Link href="/forgot">Nimesahau password</Link>
+        <p className="flex flex-wrap gap-4 text-gold"><Link href="/faq">FAQ</Link><Link href="/about">About</Link><Link href="/archive">Archive</Link><Link href="/help-feedback">Help</Link><Link href="/register">Jisajili</Link><Link href="/profile">Profile</Link><Link href="/favorites">Vipendwa</Link><Link href="/forgot">Nimesahau password</Link>
           <button onClick={() => { try { const on = localStorage.getItem("saver") !== "1"; localStorage.setItem("saver", on ? "1" : "0"); alert(on ? "Data ndogo imewashwa" : "Data ndogo imezimwa"); } catch {} }}>Data ndogo: washa/zima</button></p>
         <ul className="flex gap-3 py-3">
           {SOCIALS.map(({ name, icon: Icon, href }) => {

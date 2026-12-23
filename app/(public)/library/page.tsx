@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useContent } from "@/contexts/ContentContext";
 import type { LibraryResource } from "@/types";
+import DownloadLink from "@/components/auth/DownloadLink";
 import BookReaderModal from "@/components/library/BookReaderModal";
 
 const CATS = { all: "All Books", quran: "Qur’an", dua: "Duas", seerah: "Seerah", fiqh: "Fiqh", burda: "Burdah", other: "Mengine" };
@@ -13,6 +14,10 @@ export default function LibraryPage() {
   const [open, setOpen] = useState<LibraryResource | null>(null);
   const [cat, setCat] = useState("all");
   const [q, setQ] = useState("");
+  useEffect(() => {
+    const b = state.library.find((x) => x.id === new URLSearchParams(window.location.search).get("b"));
+    if (b) setOpen(b);
+  }, [state.library]);
   const books = state.library.filter((b) => (cat === "all" || b.section === cat) && `${b.title} ${b.author}`.toLowerCase().includes(q.toLowerCase()));
   return (
     <div>
@@ -26,7 +31,7 @@ export default function LibraryPage() {
             {b.cover ? <img src={b.cover} alt="" className="aspect-[3/4] w-full rounded-lg object-cover" /> : <div className="aspect-[3/4] rounded-lg bg-gradient-to-br from-emerald-deep to-obsidian-950" />}
             <h2 className="mt-3 font-display text-lg">{b.title}</h2>
             <p className="text-xs text-ink-dim">{[b.author, b.pages ? `Kurasa ${b.pages}` : "", CATS[b.section]].filter(Boolean).join(" · ")}</p>
-            <div className="mt-3 flex gap-3 text-sm"><button onClick={() => setOpen(b)} className="rounded-lg bg-emerald px-3 py-1.5 text-obsidian-950">Read Now</button>{b.pdfUrl && <a href={`${b.pdfUrl}?download=`} className="py-1.5 text-emerald-glow">Download PDF</a>}</div>
+            <div className="mt-3 flex gap-3 text-sm"><button onClick={() => setOpen(b)} className="rounded-lg bg-emerald px-3 py-1.5 text-obsidian-950">Read Now</button>{b.pdfUrl && <DownloadLink url={b.pdfUrl} title={b.title} />}</div>
           </motion.article>
         ))}
       </div>

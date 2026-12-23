@@ -4,8 +4,10 @@ import { motion } from "framer-motion";
 import { Info, Play, Volume2, VolumeX } from "lucide-react";
 import type { VideoItem } from "@/types";
 import VideoCard from "@/components/media/VideoCard";
+import FavButton from "@/components/user/FavButton";
+import { useAuth } from "@/contexts/AuthContext";
+import { youtubeId } from "./VideoStage";
 
-const youtubeId = (src?: string | null) => src?.match(/(?:youtu\.be\/|[?&]v=|youtube\.com\/(?:live|embed|shorts)\/)([\w-]{11})/)?.[1];
 
 export function Trailer({ video, onPlay, onInfo }: { video: VideoItem; onPlay: () => void; onInfo: () => void }) {
   const yt = youtubeId(video.src);
@@ -15,6 +17,12 @@ export function Trailer({ video, onPlay, onInfo }: { video: VideoItem; onPlay: (
   const [volume, setVolume] = useState(1);
   const [pop, setPop] = useState(false);
   const yts = (func: string, args: number[] = []) => frame.current?.contentWindow?.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+  const { isGuest } = useAuth();
+  useEffect(() => {
+    if (!isGuest || !yt) return;
+    const i = setInterval(() => yts("seekTo", [0, 1]), 30000);
+    return () => clearInterval(i);
+  }, [isGuest, yt, video.id]); // eslint-disable-line react-hooks/exhaustive-deps
   function sound(muted: boolean, level = volume) {
     setMuted(muted);
     setVolume(level);
@@ -25,7 +33,7 @@ export function Trailer({ video, onPlay, onInfo }: { video: VideoItem; onPlay: (
   return (
     <section className="relative mb-8 aspect-[4/5] overflow-hidden rounded-3xl bg-obsidian-900 sm:aspect-video">
       {yt ? <iframe ref={frame} title={video.title} tabIndex={-1} allow="autoplay" className="pointer-events-none absolute inset-0 h-full w-full scale-125" src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&playsinline=1&enablejsapi=1`} />
-        : video.src ? <video ref={player} src={video.src} poster={video.thumbnail ?? undefined} autoPlay muted loop playsInline className="h-full w-full object-cover" /> : null}
+        : video.src ? <video ref={player} src={video.src} poster={video.thumbnail ?? undefined} autoPlay muted loop playsInline onTimeUpdate={(e) => { if (isGuest && e.currentTarget.currentTime >= 30) e.currentTarget.currentTime = 0; }} className="h-full w-full object-cover" /> : null}
       <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-obsidian-950 via-transparent p-5 pb-20 sm:p-10">
         <h2 className="font-display text-3xl sm:text-5xl">{video.title}</h2>
         <p className="mt-2 line-clamp-2 max-w-xl text-sm text-ink-dim">{video.description}</p>
@@ -44,13 +52,8 @@ export function Trailer({ video, onPlay, onInfo }: { video: VideoItem; onPlay: (
   );
 }
 
-export function FullVideo({ video }: { video: VideoItem }) {
-  const yt = youtubeId(video.src);
-  if (yt) return <iframe title={video.title} allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen className="aspect-video w-full rounded-xl" src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&playsinline=1`} />;
-  return video.src ? <video src={video.src} poster={video.thumbnail ?? undefined} controls autoPlay playsInline className="aspect-video w-full rounded-xl bg-black" /> : null;
-}
-
-export function Row({ items, onSelect }: { items: VideoItem[]; onSelect: (v: VideoItem) => void }) {
+export function Row({ items, onSelect, badge }: { items: VideoItem[]; onSelect: (v: VideoItem) => void; badge?: (v: VideoItem) => string | null }) {
+  const [hover, setHover] = useState("");
   const ref = useRef<HTMLDivElement>(null);
   const paused = useRef(false);
   useEffect(() => {
@@ -68,7 +71,14 @@ export function Row({ items, onSelect }: { items: VideoItem[]; onSelect: (v: Vid
   const hold = (v: boolean) => () => { paused.current = v; };
   return (
     <div ref={ref} onMouseEnter={hold(true)} onMouseLeave={hold(false)} onTouchStart={hold(true)} onTouchEnd={() => setTimeout(hold(false), 3000)} onTouchCancel={hold(false)} className="flex gap-4 overflow-x-auto px-2 py-4">
-      {items.map((v) => <div key={v.id} className="shrink-0 rounded-xl transition duration-300 hover:z-10 hover:scale-110 hover:shadow-glow"><VideoCard video={v} onSelect={onSelect} /></div>)}
+      {items.map((v) => (
+        <div key={v.id} onPointerEnter={(e) => e.pointerType === "mouse" && setHover(v.id)} onPointerLeave={() => setHover("")} className="relative shrink-0 rounded-xl transition duration-300 hover:z-10 hover:scale-110 hover:shadow-glow">
+          <VideoCard video={v} onSelect={onSelect} />
+          {badge?.(v) && <span className={`pointer-events-none absolute left-2 top-2 rounded px-2 py-0.5 text-[10px] font-bold ${badge(v) === "LIVE" ? "bg-red-600" : "bg-emerald text-obsidian-950"}`}>{badge(v)}</span>}
+          {hover === v.id && v.src && !youtubeId(v.src) && <video src={`${v.src}#t=0,10`} muted autoPlay playsInline className="pointer-events-none absolute inset-x-0 top-0 aspect-video w-full rounded-t-xl object-cover" />}
+          <div className="px-2"><FavButton id={v.id} title={v.title} href={`/ahbaab-tv?v=${v.id}`} label="+ My List" /></div>
+        </div>
+      ))}
     </div>
   );
 }

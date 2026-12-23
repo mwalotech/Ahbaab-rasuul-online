@@ -7,7 +7,7 @@ import { NAV_ITEMS, LanguageSelect } from "./Navbar";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types";
 
-export default function MobileNav({ open, onClose, onLogout, role }: { open: boolean; onClose: () => void; onLogout: () => void; role: Role | null }) {
+export default function MobileNav({ open, onClose, onLogout, role, loggedIn }: { loggedIn: boolean; open: boolean; onClose: () => void; onLogout: () => void; role: Role | null }) {
   const { t } = useLanguage();
   const pathname = usePathname();
   return (
@@ -19,9 +19,12 @@ export default function MobileNav({ open, onClose, onLogout, role }: { open: boo
             {t.nav[i.key]}
           </Link>
         ))}
+        <Link href="/search" onClick={onClose} className="rounded-lg px-3 py-2.5 text-ink-dim hover:bg-white/5">Search</Link>
+        {loggedIn && <Link href="/profile" onClick={onClose} className="rounded-lg px-3 py-2.5 text-ink-dim hover:bg-white/5">Profile / My List</Link>}
         <Link href="/faq" onClick={onClose} className="rounded-lg px-3 py-2.5 text-ink-dim hover:bg-white/5">FAQ</Link>
         {role === "admin" && <Link href="/admin" onClick={onClose} className="rounded-lg px-3 py-2.5 text-ink-dim hover:bg-white/5">{t.nav.admin}</Link>}
-        {role ? (
+        {!loggedIn && <Link href="/register" onClick={onClose} className="btn-primary mb-2">Join Free</Link>}
+        {loggedIn ? (
           <button onClick={() => { onClose(); onLogout(); }} className="rounded-lg px-3 py-2.5 text-start text-ink-dim hover:bg-white/5">{t.nav.logout}</button>
         ) : (
           <Link href="/login" onClick={onClose} className="rounded-lg bg-gold px-3 py-2.5 text-center font-semibold text-obsidian-950">{t.nav.login}</Link>

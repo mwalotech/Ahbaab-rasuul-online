@@ -9,6 +9,9 @@ import "./globals.css";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ContentProvider } from "@/contexts/ContentContext";
 import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { LockProvider } from "@/contexts/LockContext";
+import JoinBanner from "@/components/auth/JoinBanner";
 import { isLocale, LOCALES } from "@/data/translations";
 import Logo from "@/components/layout/Logo";
 import Navbar from "@/components/layout/Navbar";
@@ -27,15 +30,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang={locale} dir={dir}>
       <body>
         <LanguageProvider initial={locale}>
-          <ContentProvider>
+          <AuthProvider><LockProvider><ContentProvider>
             <AudioPlayerProvider>
               <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[60] focus:rounded focus:bg-emerald focus:px-3 focus:py-2 focus:text-obsidian-950">Skip to content</a>
               <Navbar />
               <MainShell><div className="preloader" aria-hidden><Logo size={160} label="" /></div>{children}</MainShell>
               <Footer />
               <PersistentAudioPlayer />
+              <JoinBanner />
             </AudioPlayerProvider>
-          </ContentProvider>
+          </ContentProvider></LockProvider></AuthProvider>
         </LanguageProvider>
       </body>
     </html>
