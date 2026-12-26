@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/hooks/useLanguage";
+import InstallApp from "@/components/InstallApp";
 import Drawer from "@/components/ui/Drawer";
 import { NAV_ITEMS, LanguageSelect } from "./Navbar";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,7 @@ export default function MobileNav({ open, onClose, onLogout, role, loggedIn }: {
           <Link href="/login" onClick={onClose} className="rounded-lg bg-gold px-3 py-2.5 text-center font-semibold text-obsidian-950">{t.nav.login}</Link>
         )}
       </nav>
+      <div className="mt-4"><InstallApp className="btn-primary w-full" /></div>
       <div className="mt-6"><LanguageSelect /></div>
     </Drawer>
   );

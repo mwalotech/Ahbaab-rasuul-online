@@ -2,6 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { Instagram, Music2, Youtube } from "lucide-react";
+import InstallApp from "@/components/InstallApp";
 import { useLanguage } from "@/hooks/useLanguage";
 
 // Weka link ya TikTok hapa; icon itaanza kufunguka yenyewe.
@@ -20,6 +21,7 @@ export default function Footer() {
         <p>{t.footer.tagline}</p>
         <p className="flex flex-wrap gap-4 text-gold"><Link href="/faq">FAQ</Link><Link href="/about">About</Link><Link href="/archive">Archive</Link><Link href="/help-feedback">Help</Link><Link href="/register">Jisajili</Link><Link href="/profile">Profile</Link><Link href="/favorites">Vipendwa</Link><Link href="/forgot">Nimesahau password</Link>
           <button onClick={() => { try { const on = localStorage.getItem("saver") !== "1"; localStorage.setItem("saver", on ? "1" : "0"); alert(on ? "Data ndogo imewashwa" : "Data ndogo imezimwa"); } catch {} }}>Data ndogo: washa/zima</button></p>
+        <div className="pt-3"><InstallApp /></div>
         <ul className="flex gap-3 py-3">
           {SOCIALS.map(({ name, icon: Icon, href }) => {
             const cls = "flex h-11 w-11 items-center justify-center rounded-full border border-emerald/40";

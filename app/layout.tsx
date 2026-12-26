@@ -19,8 +19,8 @@ import Footer from "@/components/layout/Footer";
 import MainShell from "@/components/layout/MainShell";
 import PersistentAudioPlayer from "@/components/media/PersistentAudioPlayer";
 
-export const metadata: Metadata = { title: "Ahbaab Rasuul Online", description: "Videos, audios, library and live sessions for the Ahbaab Rasuul community." };
-export const viewport: Viewport = { themeColor: "#030805" };
+export const metadata: Metadata = { title: "Ahbaab Rasuul Online", appleWebApp: { capable: true, title: "Ahbaab Rasuul", statusBarStyle: "black" }, description: "Videos, audios, library and live sessions for the Ahbaab Rasuul community." };
+export const viewport: Viewport = { themeColor: "#031503" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const c = (await cookies()).get("lang")?.value;
@@ -29,6 +29,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} dir={dir}>
       <body>
+        {/* The browser may offer installation before React starts, so keep the event here. */}
+        <script dangerouslySetInnerHTML={{ __html: "addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.installPrompt=e})" }} />
         <LanguageProvider initial={locale}>
           <AuthProvider><LockProvider><ContentProvider>
             <AudioPlayerProvider>
